@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Funcționalitate i18n</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+        .test-box { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .lang-buttons { margin-bottom: 20px; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: white; }
+        button.active { background: #C8A24A; color: white; }
+        .result { padding: 10px; margin: 10px 0; background: #f0f0f0; border-left: 4px solid #C8A24A; }
+        .error { border-left-color: red; }
+        .success { border-left-color: green; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Funcționalitate i18n</h1>
+
+    <div class="test-box">
+        <h2>Schimbare limbă</h2>
+        <div class="lang-buttons">
+            <button class="lang-btn active" data-lang="ro">🇷🇴 RO</button>
+            <button class="lang-btn" data-lang="ru">🇷🇺 RU</button>
+            <button class="lang-btn" data-lang="en">🇬🇧 EN</button>
+        </div>
+        <div id="langResult" class="result">Status: Așteptare...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>Traducere test</h2>
+        <input type="text" id="testKey" placeholder="Introduceti cheie de traducere (ex: nav_home)" value="nav_home">
+        <button onclick="testTranslation()">Test Traducere</button>
+        <div id="translationResult" class="result">Rezultat: -</div>
+    </div>
+
+    <div class="test-box">
+        <h2>Data attributes test</h2>
+        <p data-i18n="nav_home"></p>
+        <input type="text" placeholder="Test" data-i18n-placeholder="nav_contact">
+        <div id="attributeResult" class="result">Testare...</div>
+    </div>
+
+    <div class="test-box">
+        <h2>Console Logs</h2>
+        <div id="consoleLogs" style="background: #f8f8f8; padding: 10px; font-family: monospace; max-height: 300px; overflow: auto;">
+            (Check here for logs)
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="i18n-simple.js"></script>
+
+    <script>
+        // Override console.log to show in page
+        const originalLog = console.log;
+        const logsContainer = document.getElementById('consoleLogs');
+
+        console.log = function(...args) {
+            originalLog(...args);
+            const message = args.map(arg => {
+                if (typeof arg === 'object') {
+                    return JSON.stringify(arg, null, 2);
+                }
+                return String(arg);
+            }).join(' ');
+            logsContainer.innerHTML += '<div style="border-bottom: 1px solid #ddd; padding: 5px 0;">' +
+                new Date().toLocaleTimeString() + ': ' + message + '</div>';
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+        };
+
+        // Test language switching
+        window.addEventListener('languageChanged', (e) => {
+            console.log('Language changed to:', e.detail.lang);
+            document.getElementById('langResult').textContent =
+                'Limba actuală: ' + e.detail.lang.toUpperCase() + ' ✅';
+            document.getElementById('langResult').className = 'result success';
+        });
+
+        // Test translation function
+        window.testTranslation = function() {
+            const key = document.getElementById('testKey').value;
+            const result = window.i18n.t(key);
+            const resultDiv = document.getElementById('translationResult');
+
+            if (result === key) {
+                resultDiv.textContent = '❌ Cheie negăsită: ' + key;
+                resultDiv.className = 'result error';
+            } else {
+                resultDiv.textContent = '✅ "' + key + '" = "' + result + '"';
+                resultDiv.className = 'result success';
+            }
+            console.log('Translation test:', key, '->', result);
+        };
+
+        // Initial checks
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Page loaded');
+            console.log('✅ window.i18n exists:', typeof window.i18n !== 'undefined');
+            console.log('✅ translations exists:', typeof translations !== 'undefined');
+            console.log('Current language:', window.i18n?.getLanguage());
+
+            // Test data attributes
+            setTimeout(() => {
+                const p = document.querySelector('[data-i18n="nav_home"]');
+                const input = document.querySelector('[data-i18n-placeholder="nav_contact"]');
+
+                const attributeResult = document.getElementById('attributeResult');
+                if (p.textContent && input.placeholder) {
+                    attributeResult.textContent = '✅ Data attributes working - p: "' + p.textContent + '", input placeholder: "' + input.placeholder + '"';
+                    attributeResult.className = 'result success';
+                } else {
+                    attributeResult.textContent = '❌ Data attributes not working - p: "' + (p.textContent || 'empty') + '", input placeholder: "' + (input.placeholder || 'empty') + '"';
+                    attributeResult.className = 'result error';
+                }
+                console.log('Attribute test:', { p_text: p.textContent, input_placeholder: input.placeholder });
+            }, 500);
+        });
+
+        // Initial status
+        setTimeout(() => {
+            document.getElementById('langResult').textContent =
+                'Limba actuală: ' + (window.i18n?.getLanguage() || 'NECUNOSCUTA').toUpperCase();
+            document.getElementById('langResult').className = 'result success';
+        }, 100);
+    </script>
+</body>
+</html>

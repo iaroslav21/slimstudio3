@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Imagini - Slim Studio</title>
+    <style>
+        body {
+            background: #0B0D10;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #C8A24A;
+            font-size: 32px;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .test-item {
+            background: #151922;
+            border: 1px solid rgba(200, 162, 74, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .test-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(200, 162, 74, 0.1);
+        }
+        .test-item.error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #EF4444;
+        }
+        .test-item.error img {
+            display: none;
+        }
+        .error-msg {
+            color: #EF4444;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .success-msg {
+            color: #5B8A72;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-bar {
+            background: #1C212C;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .status-ok {
+            color: #5B8A72;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .status-text {
+            color: #8A8E99;
+            font-size: 14px;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .summary-item {
+            background: #1C212C;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .summary-val {
+            font-size: 36px;
+            font-weight: 700;
+            color: #C8A24A;
+            margin-bottom: 8px;
+        }
+        .summary-label {
+            font-size: 13px;
+            color: #8A8E99;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✓ Test Imagini Slim Studio</h1>
+
+        <div class="status-bar">
+            <div class="status-ok" id="statusIcon">🔄 Se verifică...</div>
+            <div class="status-text" id="statusText">Analizez imagini...</div>
+        </div>
+
+        <div class="test-grid" id="testGrid"></div>
+
+        <div class="summary">
+            <div class="summary-item">
+                <div class="summary-val" id="loadedCount">0</div>
+                <div class="summary-label">Imagini Încărcate</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-val" id="failedCount">0</div>
+                <div class="summary-label">Imagini Lipsă</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lista de imagini care trebuie să existe
+        const images = [
+            { path: 'img/hero-group.jpg', name: 'Hero Group' },
+            { path: 'img/coach-1.jpg', name: 'Coach 1' },
+            { path: 'img/coach-2.jpg', name: 'Coach 2' },
+            { path: 'img/gallery-1.jpg', name: 'Gallery 1' },
+            { path: 'img/gallery-2.jpg', name: 'Gallery 2' },
+            { path: 'img/gallery-3.jpg', name: 'Gallery 3' },
+            { path: 'img/gallery-4.jpg', name: 'Gallery 4' },
+            { path: 'img/gallery-5.jpg', name: 'Gallery 5' },
+            { path: 'img/gallery-6.jpg', name: 'Gallery 6' },
+            { path: 'img/photo_2026-05-25_12-20-16.jpg', name: 'Photo 2026' }
+        ];
+
+        let loaded = 0;
+        let failed = 0;
+
+        // Funcție pentru a testa încărcarea unei imagini
+        function testImage(imagePath, imageName) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    resolve({ success: true, path: imagePath, name: imageName });
+                };
+                img.onerror = () => {
+                    resolve({ success: false, path: imagePath, name: imageName });
+                };
+                img.src = imagePath;
+            });
+        }
+
+        // Testează toate imaginile
+        async function runTests() {
+            const grid = document.getElementById('testGrid');
+            const results = [];
+
+            for (const img of images) {
+                const result = await testImage(img.path, img.name);
+                results.push(result);
+
+                const item = document.createElement('div');
+                item.className = `test-item ${result.success ? '' : 'error'}`;
+
+                if (result.success) {
+                    loaded++;
+                    item.innerHTML = `
+                        <img src="${img.path}" alt="${img.name}">
+                        <div style="color: #C8A24A; font-weight: 600; font-size: 13px">${img.name}</div>
+                        <div class="success-msg">✓ Încărcat</div>
+                    `;
+                } else {
+                    failed++;
+                    item.innerHTML = `
+                        <div style="height: 150px; display: flex; align-items: center; justify-content: center; background: rgba(239, 68, 68, 0.1); border-radius: 8px; margin-bottom: 12px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; margin-bottom: 4px;">⚠</div>
+                                <div style="font-size: 10px; color: #8A8E99;">Imagine lipsă</div>
+                            </div>
+                        </div>
+                        <div style="color: #C8A24A; font-weight: 600; font-size: 13px">${img.name}</div>
+                        <div class="error-msg">✗ Eroare 404</div>
+                    `;
+                }
+
+                grid.appendChild(item);
+            }
+
+            // Actualizează status
+            const statusIcon = document.getElementById('statusIcon');
+            const statusText = document.getElementById('statusText');
+            const loadedCount = document.getElementById('loadedCount');
+            const failedCount = document.getElementById('failedCount');
+
+            loadedCount.textContent = loaded;
+            failedCount.textContent = failed;
+
+            if (failed === 0) {
+                statusIcon.innerHTML = '✅ SUCCES';
+                statusIcon.style.color = '#5B8A72';
+                statusText.textContent = `Toate ${loaded} imagini sunt încărcate corect!`;
+                statusText.style.color = '#5B8A72';
+            } else {
+                statusIcon.innerHTML = '❌ EROARE';
+                statusIcon.style.color = '#EF4444';
+                statusText.textContent = `${loaded} imagini încărcate, ${failed} lipsă`;
+                statusText.style.color = '#EF4444';
+            }
+        }
+
+        // Pornesc testul când pagina se încarcă
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>

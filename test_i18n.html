@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>i18n System Test</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .test { margin: 20px 0; padding: 10px; border: 1px solid #ddd; }
+    .pass { color: green; }
+    .fail { color: red; }
+    button { margin: 5px; padding: 8px 12px; cursor: pointer; }
+    button.active { background: #4CAF50; color: white; }
+  </style>
+</head>
+<body>
+  <h1>i18n System Test</h1>
+
+  <div>
+    <button onclick="window.i18n.setLanguage('ro')">RO</button>
+    <button onclick="window.i18n.setLanguage('ru')">RU</button>
+    <button onclick="window.i18n.setLanguage('en')">EN</button>
+  </div>
+
+  <div class="test">
+    <h3 data-i18n="nav_home"></h3>
+  </div>
+
+  <div class="test">
+    <h3 data-i18n="hero_title"></h3>
+  </div>
+
+  <div class="test">
+    <p data-i18n="services_title"></p>
+  </div>
+
+  <div class="test">
+    <input type="text" data-i18n-placeholder="booking_name_placeholder" />
+  </div>
+
+  <div class="test">
+    <label data-i18n="calculators_height_label"></label>
+    <select id="testSelect">
+      <option value="1.2" data-i18n="calculators_sedentary">Sedentar</option>
+      <option value="1.375" data-i18n="calculators_lightly_active">Ușor activ</option>
+    </select>
+  </div>
+
+  <div id="status"></div>
+
+  <script src="translations.js"></script>
+  <script src="i18n-simple.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const status = document.getElementById('status');
+        const tests = [];
+
+        if (window.i18n) {
+          tests.push('<div class="pass">✓ i18n object exists</div>');
+
+          const text = window.i18n.t('nav_home');
+          if (text && text !== 'nav_home') {
+            tests.push('<div class="pass">✓ Translation works: ' + text + '</div>');
+          } else {
+            tests.push('<div class="fail">✗ Translation failed</div>');
+          }
+
+          const h3 = document.querySelector('[data-i18n="hero_title"]');
+          if (h3 && h3.textContent) {
+            tests.push('<div class="pass">✓ UI updated: ' + h3.textContent.substring(0, 30) + '...</div>');
+          } else {
+            tests.push('<div class="fail">✗ UI not updated</div>');
+          }
+
+          const input = document.querySelector('[data-i18n-placeholder]');
+          if (input && input.placeholder) {
+            tests.push('<div class="pass">✓ Placeholder updated: ' + input.placeholder + '</div>');
+          } else {
+            tests.push('<div class="fail">✗ Placeholder not updated</div>');
+          }
+
+          const option = document.querySelector('option[data-i18n]');
+          if (option && option.textContent) {
+            tests.push('<div class="pass">✓ Option updated: ' + option.textContent + '</div>');
+          } else {
+            tests.push('<div class="fail">✗ Option not updated</div>');
+          }
+
+          const lang = window.i18n.getLanguage();
+          tests.push('<div class="pass">✓ Current language: ' + lang + '</div>');
+
+          const stored = localStorage.getItem('slim_lang');
+          tests.push('<div class="pass">✓ localStorage: ' + stored + '</div>');
+
+        } else {
+          tests.push('<div class="fail">✗ i18n object missing</div>');
+        }
+
+        status.innerHTML = tests.join('\n');
+      }, 100);
+    });
+  </script>
+</body>
+</html>

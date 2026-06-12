@@ -1,0 +1,169 @@
+================================================================================
+SLIM STUDIO - QUICK START CHECKLIST
+================================================================================
+
+STATUS: ✅ HTML REFACTORED - READY FOR IMAGE DEPLOYMENT
+Date: June 9, 2026
+
+================================================================================
+WHAT'S BEEN DONE:
+================================================================================
+
+✅ HERO section          → 👩‍💼 replaced with images/hero-trainer.jpg
+✅ ABOUT section        → 👩‍💪 replaced with images/founder-ana-maria.jpg
+✅ SERVICES (6)         → 💪🥗📊🧘📱🏃 replaced with 6 image paths
+✅ METHOD (4)           → 📊🥗💪💬 replaced with 4 image paths
+✅ BLOG (3)             → 🥗💪😴 replaced with 3 image paths
+✅ BEFORE/AFTER (6)     → 🙁😊 replaced with 6 transformation paths
+✅ TEAM (2)             → SVG replaced with 2 image paths
+
+TOTAL REPLACEMENTS: 23 image references configured
+
+================================================================================
+YOUR ACTION ITEMS:
+================================================================================
+
+STEP 1: CREATE FOLDERS
+□ Create: C:\Users\Iarik\OneDrive\Desktop\SS Site\images\
+□ Create: C:\Users\Iarik\OneDrive\Desktop\SS Site\images\services\
+□ Create: C:\Users\Iarik\OneDrive\Desktop\SS Site\images\method\
+□ Create: C:\Users\Iarik\OneDrive\Desktop\SS Site\images\blog\
+□ Create: C:\Users\Iarik\OneDrive\Desktop\SS Site\images\transformations\
+□ Create: C:\Users\Iarik\OneDrive\Desktop\SS Site\images\team\
+
+STEP 2: SAVE IMAGES (Use exact filenames)
+
+ROOT LEVEL (2 files):
+□ hero-trainer.jpg (500×500px) - Antrenoare gym
+□ founder-ana-maria.jpg (360×360px) - Woman at desk
+
+SERVICES (6 files):
+□ services/personal-training.jpg (56×56px) - Woman dumbbells
+□ services/nutrition-plan.jpg (56×56px) - Healthy meal
+□ services/complete-program.jpg (56×56px) - Group training
+□ services/body-evaluation.jpg (56×56px) - Fitness portrait
+□ services/group-training.jpg (56×56px) - Group class (pink)
+□ services/online-coaching.jpg (56×56px) - Woman desk
+
+METHOD (4 files):
+□ method/assessment.jpg (48×48px) - Fitness portrait
+□ method/nutrition.jpg (48×48px) - Healthy meal
+□ method/training.jpg (48×48px) - Woman dumbbells
+□ method/support.jpg (48×48px) - Community high-five
+
+BLOG (3 files):
+□ blog/nutrition.jpg (300×160px) - Healthy meal
+□ blog/fitness.jpg (300×160px) - Woman dumbbells
+□ blog/lifestyle.jpg (300×160px) - Yoga/wellness
+
+TRANSFORMATIONS (6 files):
+□ transformations/ana-before.jpg (180×140px)
+□ transformations/ana-after.jpg (180×140px)
+□ transformations/natalia-before.jpg (180×140px)
+□ transformations/natalia-after.jpg (180×140px)
+□ transformations/irina-before.jpg (180×140px)
+□ transformations/irina-after.jpg (180×140px)
+
+TEAM (2 files):
+□ team/ana-maria-specialist.jpg (300×360px) - Ana-Maria trainer
+□ team/olga-nutritionist.jpg (300×360px) - Olga nutritionist
+
+STEP 3: TEST
+□ Open: slim_studio_scroll_site.html in browser
+□ Scroll through entire page
+□ Verify no broken image icons (red X)
+□ Check mobile view (F12 → Ctrl+Shift+M → 375px width)
+□ Load time should be < 3 seconds
+
+STEP 4: DEPLOY
+□ All paths are relative (work anywhere)
+□ Upload SS Site folder to web server
+□ Done!
+
+================================================================================
+IMAGE MAPPING (Which image goes where):
+================================================================================
+
+Your Images:
+1. Antrenoare în gym (white outfit)
+   → hero-trainer.jpg, personal-training.jpg, training.jpg
+
+2. Woman at desk (brown outfit)
+   → founder-ana-maria.jpg, online-coaching.jpg
+
+3. Woman fitness portrait
+   → body-evaluation.jpg, assessment.jpg
+
+4. Woman with dumbbells
+   → fitness.jpg (blog), training.jpg (method)
+
+5. Group training class (pink studio)
+   → group-training.jpg, complete-program.jpg
+
+6. Two women yoga (pink studio)
+   → support.jpg, lifestyle.jpg (blog)
+
+7. Healthy meal planning
+   → nutrition-plan.jpg, nutrition.jpg (method), nutrition.jpg (blog)
+
+8. Community high-five
+   → support.jpg (method pillar)
+
+================================================================================
+DOCUMENTATION:
+================================================================================
+
+Read these files for detailed instructions:
+
+1. IMAGE_ORGANIZATION_GUIDE.md
+   → Step-by-step guide with screenshots/instructions
+   → Detailed mapping table
+   → Troubleshooting guide
+
+2. IMPLEMENTARE_IMAGINI.md
+   → Technical implementation details
+   → Folder structure visualization
+
+3. REFACTOR_COMPLETE_SUMMARY.md
+   → Full project summary
+   → What was done & why
+   → Verification checklist
+
+================================================================================
+CRITICAL NOTES:
+================================================================================
+
+⚠️  FILENAMES ARE CASE-SENSITIVE
+    Use lowercase: hero-trainer.jpg (NOT Hero-Trainer.jpg)
+
+⚠️  EXACT FOLDER STRUCTURE REQUIRED
+    images/services/file.jpg (NOT images/file.jpg)
+
+⚠️  RELATIVE PATHS
+    All paths work from same folder level
+    No need to change anything in HTML code
+
+⚠️  IMAGE DIMENSIONS
+    Suggested sizes provided, but CSS handles scaling
+    Just avoid extremely small or large files
+
+================================================================================
+SUMMARY:
+================================================================================
+
+✅ HTML file: READY
+✅ Image paths: CONFIGURED
+✅ Emoji: ALL REMOVED
+✅ Documentation: COMPLETE
+
+⏳ Waiting on: User to add images to folders
+
+Expected result after image addition:
+- Professional fitness website
+- Zero emoji placeholders
+- Premium brand appearance
+- Production ready
+
+================================================================================
+Questions? Check IMAGE_ORGANIZATION_GUIDE.md for detailed step-by-step
+================================================================================
